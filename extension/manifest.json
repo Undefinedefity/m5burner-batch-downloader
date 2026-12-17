@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "M5Burner 固件批量下载器 (Cardputer-Adv)",
+  "version": "1.0.0",
+  "description": "在 burner.m5stack.com 页面上勾选多个固件，支持逐个下载 .bin 或打包成单个 ZIP，方便拷入 M5Launcher SD 卡。",
+  "homepage_url": "https://github.com/Undefinedefity/m5burner-batch-downloader",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://burner.m5stack.com/*",
+    "https://api.launcherhub.net/*",
+    "https://*.m5stack.com/*",
+    "https://*.aliyuncs.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://burner.m5stack.com/*"
+      ],
+      "js": [
+        "page_hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://burner.m5stack.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
